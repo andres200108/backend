@@ -1,16 +1,30 @@
-import { Router } from 'express';
-import { pool } from '../db.js';
+import { Router } from "express";
+
+// Importamos cada grupo de rutas
+import usuariosRoutes from "./usuarios.js";
+import categoriasRoutes from "./categorias.js";
+import etiquetasRoutes from "./etiquetas.js";
+import postsRoutes from "./posts.js";
+import postsEtiquetasRoutes from "./postsEtiquetas.js"; // Nombre correcto del archivo
+import comentariosRoutes from "./comentarios.js";
+import authRoutes from "./auth.js";
 
 const router = Router();
 
-router.get('/', (req, res) => {
-    res.send('Ruta principal funcionando 🚀');
+// Ruta principal de prueba
+router.get("/", (req, res) => {
+  res.send("API del Blog funcionando 🚀");
 });
 
-router.get('/ping', async (req, res) => {
-    const [resultado] = await pool.query('SELECT 1+1 AS result');
-    console.log(resultado);
-    res.json("resultado")
-});
+// Agrupamos las rutas de cada módulo
+router.use("/usuarios", usuariosRoutes);
+router.use("/categorias", categoriasRoutes);
+router.use("/etiquetas", etiquetasRoutes);
+router.use("/posts", postsRoutes);
+router.use("/posts_etiquetas", postsEtiquetasRoutes); // Endpoint correcto
+router.use("/comentarios", comentariosRoutes);
+router.use("/auth", authRoutes);
+
 
 export default router;
+
