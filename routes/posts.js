@@ -99,8 +99,7 @@ router.get("/", async (req, res) => {
 // OBTENER COMENTARIOS DE UN POST
 // =========================================
 router.get("/:postId/comentarios", async (req, res) => {
-  try {
-    const { postId } = req.params;
+  try{ const { postId } = req.params;
 
     const [comentarios] = await pool.query(
       `SELECT c.id, c.cuerpo_comentario, u.nickname AS usuario
@@ -108,8 +107,7 @@ router.get("/:postId/comentarios", async (req, res) => {
        JOIN usuarios u ON c.usuario_id = u.id
        WHERE c.post_id = ?
        ORDER BY c.id ASC`,
-      [postId]
-    );
+      [postId] );
 
     res.json(comentarios);
   } catch (error) {
